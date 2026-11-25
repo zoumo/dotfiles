@@ -1,0 +1,6 @@
+[build]
+rustc-wrapper = "sccache"
+
+[env]
+# Keep Cargo's incremental builds for local crates and cache non-incremental dependencies.
+SCCACHE_ALLOW_INCREMENTAL = "1"
