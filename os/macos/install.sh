@@ -10,8 +10,8 @@ source "$(dirname ${BASH_SOURCE})"/../../framework/oo-bootstrap.sh
 namespace macos
 Log::AddOutput macos NOTE
 
-# Binaries
-binaries=(
+# Binaries installed via Zerobrew
+zb_binaries=(
     make
     libxml2
     libxslt
@@ -30,6 +30,11 @@ binaries=(
     fx             # terminal json viewer & processor
     tesseract      # OCR (Optical Character Recognition) engine
     tesseract-lang # Enables extra languages support for Tesseract
+)
+
+# Binaries that must be installed via Homebrew
+brew_binaries=(
+    mole # macOS cleanup tool
 )
 
 # Apps
@@ -92,8 +97,8 @@ zerobrew::install gnu-sed
 zerobrew::install bash
 
 Log "Installing binaries..."
-zerobrew::install "${binaries[@]}"
-homebrew::install mole
+zerobrew::install "${zb_binaries[@]}"
+homebrew::install "${brew_binaries[@]}"
 
 # echo "Installing fonts..."
 # brew cask install ${fonts[@]}
