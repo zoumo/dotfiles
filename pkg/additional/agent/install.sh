@@ -58,7 +58,27 @@ install_skills_manager_cli() {
     Log "skills-manager-cli installed at ${binary}"
 }
 
+install_magpie() {
+    local binary="${HOME}/.local/bin/magpie"
+
+    if Command::Exists magpie || [[ -x "${binary}" ]]; then
+        Log "magpie already installed, skipping"
+        return 0
+    fi
+
+    if ! Command::Exists curl; then
+        Log "curl is required to install magpie"
+        return 1
+    fi
+
+    Log "Installing magpie..."
+    curl -fsSL https://usemagpie.ai/install.sh | sh || return 1
+
+    Log "magpie installed at ${binary}"
+}
+
 install_skills_manager_cli || exit 1
+install_magpie || exit 1
 
 # Agent management tools only; skills are managed explicitly by the user.
 exit 0
