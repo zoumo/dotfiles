@@ -48,6 +48,8 @@ apps=(
     loop            # Window management made elegant.
     thaw@beta
     stats
+    ghostty          # GPU 加速终端，配置见 symlinks/.config/ghostty
+    rex-app          # Rex 桌面应用
     # hammerspoon     # mac 自动化工具，使用 lua 脚本实现各种功能
     # xld # 音频转化
     # slate # 开源免费的桌面窗口控制调整工具
