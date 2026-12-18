@@ -1,0 +1,19 @@
+pkg/additional/agent/install.sh
+  s_f81a0763dc8178::t_80ff20d3c49df3 61-79,81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "3def38afeca5979e6542e15911af6b30c501807e",
+  "prompts": {},
+  "sessions": {
+    "s_f81a0763dc8178": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28a16-f889-7ee0-a65b-40c1eb6414cc",
+        "model": "group/glm"
+      },
+      "human_author": "zoumo <jim.zoumo@gmail.com>"
+    }
+  }
+}
