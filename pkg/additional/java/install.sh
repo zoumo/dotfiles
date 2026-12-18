@@ -11,6 +11,8 @@ mise::setup
 
 # install java via brew
 zerobrew::install openjdk
+# Maven version manager (config: symlinks/.mvnvm.properties)
+zerobrew::install mvnvm
 
 mise install java@17
 mise use -g java@17
