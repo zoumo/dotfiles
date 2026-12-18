@@ -1,0 +1,19 @@
+os/macos/install.sh
+  s_f81a0763dc8178::t_80ff20d3c49df3 51-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "1c3d0c2a619b820944c0d6354ed07958bd2316d1",
+  "prompts": {},
+  "sessions": {
+    "s_f81a0763dc8178": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28a16-f889-7ee0-a65b-40c1eb6414cc",
+        "model": "group/glm"
+      },
+      "human_author": "zoumo <jim.zoumo@gmail.com>"
+    }
+  }
+}
