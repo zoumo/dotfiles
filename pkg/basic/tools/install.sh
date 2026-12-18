@@ -37,6 +37,30 @@ utils=(
     krew
     # A tool for exploring each layer in a docker image
     dive # https://github.com/wagoodman/dive
+    # Shell history search and sync
+    atuin
+    # Interactive system monitor (alias: top -> btop)
+    btop
+    # GitHub CLI
+    gh
+    # Terminal UI for git repositories
+    lazygit
+    # Jujutsu - a git-compatible version control system
+    jj
+    # Declarative diagram scripting language
+    d2
+    # Blazing fast terminal file manager
+    yazi
+    # Command-line JSON processor
+    jq
+    # Command-line YAML/XML processor
+    yq
+    # Static analysis tool for shell scripts
+    shellcheck
+    # Git extension for versioning large files
+    git-lfs
+    # Formatter for YAML files
+    yamlfmt
 
 )
 
