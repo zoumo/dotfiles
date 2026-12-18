@@ -14,7 +14,8 @@ function proxy_toggle
         else 
             set proxy_addr "127.0.0.1:7890"
         end
-        set -gx no_proxy "localhost,127.0.0.1,localaddress,.localdomain.com"
+        set -q no_proxy; or set -gx no_proxy "localhost,127.0.0.1,localaddress,.localdomain.com"
+        set -gx NO_PROXY "$no_proxy"
         set -gx http_proxy "http://$proxy_addr/"
         set -gx https_proxy $http_proxy
         set -gx HTTP_PROXY $http_proxy

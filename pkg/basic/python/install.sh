@@ -22,9 +22,9 @@ url = "http://mirrors.aliyun.com/pypi/simple"
 default = true
 EOF
 
-# Install Python 3.12.x (latest patch version)
+# Install Python 3.15.2 and use it for python/python3
 # uv python install is idempotent (skips if already installed)
-uv python install 3.12
+uv --preview-features python-install-default python install --default 3.15.2
 
-Log "Python $(uv python find 3.12) installed successfully"
+Log "Python $(uv python find 3.15.2) installed successfully"
 Log "Virtual environments will auto-activate via auto-uv-env"

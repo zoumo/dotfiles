@@ -93,7 +93,6 @@ FORCE_MACOS_DEFAULTS=1 bash ./script/bootstrap
 - **编辑器**: Neovim + LazyVim 配置
 - **Docker**: OrbStack (macOS 上的 Docker 替代品)
 - **窗口管理**: Loop (优雅的窗口管理工具)
-- **状态栏**: Ice (macOS 菜单栏管理器)
 
 <details>
 <summary>点击展开完整软件包列表</summary>
@@ -108,6 +107,7 @@ FORCE_MACOS_DEFAULTS=1 bash ./script/bootstrap
 
 **实用工具**:
 - mackup, trash, cheat, watch, colordiff, fx, tesseract, dos2unix
+- `mole`（macOS，通过 Homebrew 安装）
 
 **现代替代工具**:
 - eza (ls), bat (cat), dust (du), duf (df), zoxide (cd), fd (find), procs (ps), ripgrep (grep)
@@ -115,9 +115,10 @@ FORCE_MACOS_DEFAULTS=1 bash ./script/bootstrap
 **开发辅助**:
 - fzf, starship, zellij, tmux, smug, jnv, difftastic, tealdeer, kubectx, krew, dive, switcher
 
-**Agent skills**:
-- 完整安装模式会通过 `bunx skills` 为 Claude Code 和 Codex 安装第三方 skills
-- skill 来源和安装清单由 `pkg/additional/skills/install.sh` 管理
+**Agent 管理工具**:
+- 完整安装模式通过 `pkg/additional/agent/install.sh` 安装 Agent 管理所需的工具
+- 当前安装 `skills-manager-cli`，不自动安装或部署额外 skill
+- 优先使用 Cargo；无可用 Rust 工具链时，通过 `gh-proxy.org` 下载对应系统和架构的 CLI
 
 ### macOS 应用 (Homebrew Cask)
 
@@ -129,7 +130,8 @@ FORCE_MACOS_DEFAULTS=1 bash ./script/bootstrap
 - orbstack - Docker 替代品
 - bleunlock - 蓝牙解锁
 - loop - 窗口管理
-- jordanbaird-ice - 菜单栏管理
+- `thaw@beta` - 菜单栏管理
+- `stats` - 菜单栏系统监控
 
 ### 字体
 

@@ -41,7 +41,8 @@ apps=(
     orbstack        # mac docker alternative
     bleunlock       # bluetooth unlock
     loop            # Window management made elegant.
-    jordanbaird-ice # Powerful menu bar manager for macOS
+    thaw@beta
+    stats
     # hammerspoon     # mac 自动化工具，使用 lua 脚本实现各种功能
     # xld # 音频转化
     # slate # 开源免费的桌面窗口控制调整工具
@@ -92,6 +93,7 @@ zerobrew::install bash
 
 Log "Installing binaries..."
 zerobrew::install "${binaries[@]}"
+homebrew::install mole
 
 # echo "Installing fonts..."
 # brew cask install ${fonts[@]}

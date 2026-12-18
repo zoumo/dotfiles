@@ -4,7 +4,7 @@ source $(dirname ${BASH_SOURCE})/../../../framework/oo-bootstrap.sh
 namespace golang
 Log::AddOutput golang NOTE
 
-VERSION="1.24.13"
+VERSION="1.26.10"
 
 # Ensure mise is available (lib/mise is auto-loaded via global.sh)
 mise::setup
