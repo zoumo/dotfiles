@@ -1,0 +1,44 @@
+README.md
+  s_a120b5d30cd6b5::t_1412438ca2e5bf 118-121
+  s_a120b5d30cd6b5::t_25bd454bd0bb35 110,133
+  s_a120b5d30cd6b5::t_33b22ade72c94d 134
+pkg/basic/go/install.sh
+  s_a120b5d30cd6b5::t_fa67f77d7b3c76 7
+symlinks/.config/fish/functions/proxy_toggle.fish
+  s_012a158740b590::t_7c7e8f6a395d37 17-18
+os/macos/install.sh
+  s_a120b5d30cd6b5::t_33b22ade72c94d 45
+  s_a120b5d30cd6b5::t_25bd454bd0bb35 44,96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "edc187d3c55ab36612abc3936f176a60d4fb14be",
+  "prompts": {},
+  "sessions": {
+    "s_012a158740b590": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a255e0-6a46-7001-84df-0f623bbc92ed",
+        "model": "group/mass-issuer"
+      },
+      "human_author": "zoumo <jim.zoumo@gmail.com>"
+    },
+    "s_a120b5d30cd6b5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a253af-8c21-7a32-b1fc-a1539ad8db56",
+        "model": "group/mass-issuer"
+      },
+      "human_author": "zoumo <jim.zoumo@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1412438ca2e5bf": 2,
+    "t_25bd454bd0bb35": 5,
+    "t_33b22ade72c94d": 6,
+    "t_7c7e8f6a395d37": 5,
+    "t_80a9b9ea155f72": 4,
+    "t_fa67f77d7b3c76": 3
+  }
+}
