@@ -103,22 +103,23 @@ FORCE_MACOS_DEFAULTS=1 bash ./script/bootstrap
 - coreutils, findutils, gnu-sed, bash
 
 **开发工具**:
-- make, libxml2, libxslt, libiconv, gnupg, wget, ctags, grc, git-flow
+- make, libxml2, libxslt, libiconv, gnupg, wget, ctags, grc, git-flow, gh, jj, lazygit, d2, git-lfs, mvnvm
 
 **实用工具**:
-- mackup, trash, cheat, watch, colordiff, fx, tesseract, dos2unix
+- mackup, trash, cheat, watch, colordiff, fx, tesseract, dos2unix, atuin, btop
 - `mole`（macOS，通过 Homebrew 安装）
 
 **现代替代工具**:
 - eza (ls), bat (cat), dust (du), duf (df), zoxide (cd), fd (find), procs (ps), ripgrep (grep)
 
 **开发辅助**:
-- fzf, starship, zellij, tmux, smug, jnv, difftastic, tealdeer, kubectx, krew, dive, switcher
+- fzf, starship, zellij, tmux, smug, jnv, difftastic, tealdeer, krew, dive, switcher, jq, yq, shellcheck, yamlfmt, yazi
 
 **Agent 管理工具**:
 - 完整安装模式通过 `pkg/additional/agent/install.sh` 安装 Agent 管理所需的工具
 - 当前安装 `skills-manager-cli`，不自动安装或部署额外 skill
 - 优先使用 Cargo；无可用 Rust 工具链时，通过 `gh-proxy.org` 下载对应系统和架构的 CLI
+- 通过官方脚本安装 `magpie`（`curl -fsSL https://usemagpie.ai/install.sh | sh`）
 
 ### macOS 应用 (Homebrew Cask)
 
@@ -132,6 +133,8 @@ FORCE_MACOS_DEFAULTS=1 bash ./script/bootstrap
 - loop - 窗口管理
 - `thaw@beta` - 菜单栏管理
 - `stats` - 菜单栏系统监控
+- ghostty - GPU 加速终端
+- rex-app - Rex 桌面应用
 
 ### 字体
 
