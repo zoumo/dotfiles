@@ -18,4 +18,8 @@ mise -y use -g "rust@stable"
 
 zerobrew::install sccache || exit 1
 
-Log "Rust $(rustc --version 2>/dev/null) installed"
+if ! rust_version=$(mise exec rust@stable -- rustc --version); then
+    Log "Failed to verify Rust stable"
+    exit 1
+fi
+Log "Rust $rust_version installed"

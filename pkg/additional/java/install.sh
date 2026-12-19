@@ -17,4 +17,8 @@ zerobrew::install mvnvm
 mise install java@17
 mise use -g java@17
 
-Log "Java $(java -version 2>&1 | head -1) installed"
+if ! java_version=$(mise exec java@17 -- java --version | sed -n '1p'); then
+    Log "Failed to verify Java 17"
+    exit 1
+fi
+Log "Java $java_version installed"
