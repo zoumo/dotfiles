@@ -1,0 +1,22 @@
+pkg/basic/fish/install.sh
+  s_bfcceadb097f43::t_57078c9dad17b5 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "936513f4e154ab6fb0302c52b0ee04323a31d1e0",
+  "prompts": {},
+  "sessions": {
+    "s_bfcceadb097f43": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28c82-d007-75d3-a66e-34822f4b95b2",
+        "model": "group/kimi"
+      },
+      "human_author": "zoumo <jim.zoumo@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_57078c9dad17b5": 1
+  }
+}
