@@ -191,7 +191,7 @@ brew install go
 
 ```bash
 brew::setup                         # 安装 Homebrew 和 Zerobrew
-brew::mirror                        # 设置 Homebrew 清华镜像
+brew::mirror                        # 使用清华 API 镜像和中科大 bottle 镜像
 brew::unmirror                      # 取消 Homebrew 镜像设置
 homebrew::install <pkg>...          # 幂等安装必须走 Homebrew 的普通包
 homebrew::tap::install <tap/pkg>... # 幂等安装 tap formula，如 oven-sh/bun/bun
