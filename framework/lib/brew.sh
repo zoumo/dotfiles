@@ -114,7 +114,7 @@ homebrew::tap::install() {
             Log "homebrew::tap::install: $formula already exists, skip it"
         else
             Log "brew installing $item"
-            brew install "$item" || return 1
+            HOMEBREW_NO_ASK=1 brew install "$item" || return 1
         fi
     done
 }

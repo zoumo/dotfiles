@@ -65,7 +65,8 @@ utils=(
 )
 
 brew_tap_utils=(
-  # kubectl context switcher on multiple files
+  # Homebrew requires explicit trust for switch's third-party dependency.
+  danielfoehrkn/switch/switcher
   danielfoehrkn/switch/switch # https://github.com/danielfoehrKn/kubeswitch
 )
 
