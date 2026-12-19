@@ -14,7 +14,7 @@
     - [字体](#%E5%AD%97%E4%BD%93)
   - [工具选择理念](#%E5%B7%A5%E5%85%B7%E9%80%89%E6%8B%A9%E7%90%86%E5%BF%B5)
     - [Shell: Fish](#shell-fish)
-    - [终端: Alacritty / Ghostty](#%E7%BB%88%E7%AB%AF-alacritty--ghostty)
+    - [终端: Ghostty](#%E7%BB%88%E7%AB%AF-ghostty)
     - [终端工作区: Zellij](#%E7%BB%88%E7%AB%AF%E5%B7%A5%E4%BD%9C%E5%8C%BA-zellij)
     - [Docker: OrbStack](#docker-orbstack)
     - [GNU 工具](#gnu-%E5%B7%A5%E5%85%B7)
@@ -89,7 +89,7 @@ FORCE_MACOS_DEFAULTS=1 bash ./script/bootstrap
 
 - **语言工具**: Go, Node.js, Rust, Python, Java (通过 mise/uv 管理)
 - **Shell**: fish + Oh-My-Fish + starship 提示符
-- **终端**: Alacritty / Ghostty + Zellij（GPU 加速终端与可恢复工作区）
+- **终端**: Ghostty + Zellij（GPU 加速终端与可恢复工作区）
 - **编辑器**: Neovim + LazyVim 配置
 - **Docker**: OrbStack (macOS 上的 Docker 替代品)
 - **窗口管理**: Loop (优雅的窗口管理工具)
@@ -123,7 +123,6 @@ FORCE_MACOS_DEFAULTS=1 bash ./script/bootstrap
 
 ### macOS 应用 (Homebrew Cask)
 
-- alacritty - GPU 驱动的跨平台终端
 - mos - 平滑鼠标滚动
 - maczip - 免费解压软件
 - iina - 现代播放器
@@ -159,18 +158,10 @@ FORCE_MACOS_DEFAULTS=1 bash ./script/bootstrap
 
 > 唯一需要注意的是 Fish 不完全兼容 POSIX，一些 Bash 脚本可能需要调整。但日常使用中，Fish 的优势远大于这个限制。
 
-### 终端: Alacritty / Ghostty
+### 终端: Ghostty
 
-[Alacritty](https://alacritty.org/) 是一个使用 GPU 加速的现代终端模拟器：
-
-- **极致性能**：利用 GPU 渲染，滚动和输出速度远超传统终端
-- **最小化设计**：不内置标签页、分屏等功能，遵循 Unix 哲学——专注做一件事
-- **配置简单**：使用 TOML/YAML 配置文件，无需 GUI 设置
-- **跨平台**：macOS、Linux、Windows 都可用相同配置
-
-Ghostty 的现有本地配置也由仓库管理。两个终端默认先启动登录 Fish，再由
-Fish 连接或创建同一个 `zoumo` Zellij session；标签页、分屏和会话恢复统一
-交给 Zellij。tmux 与 smug 仍保留安装，需要时可以直接使用原命令。
+Ghostty 默认启动登录 Fish，再由 Fish 连接或创建 `zoumo` Zellij session。
+Zellij 负责标签页、分屏和会话恢复。也可以直接使用 tmux 和 smug。
 
 ### 终端工作区: Zellij
 
@@ -291,7 +282,6 @@ macOS 的命令行工具来自 BSD，与 Linux (GNU) 有细微差异。安装 GN
 |----------|------|
 | `~/.config/.gitconfig` | Git 全局配置 |
 | `~/.config/starship.toml` | Starship 提示符配置 |
-| `~/.config/alacritty/alacritty.toml` | Alacritty 终端配置 |
 | `~/.config/ghostty/config` | Ghostty 终端配置 |
 | `~/.config/fish/functions/` | Fish shell 自定义函数 |
 | `~/.config/omf/init.fish` | Oh-My-Fish 初始化配置 |

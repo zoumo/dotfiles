@@ -39,20 +39,14 @@ bash ./script/linkfile
 
 ## 终端启动
 
-Alacritty 和 Ghostty 的配置也由仓库管理。两个终端都先启动登录 Fish，再
-通过 Fish 的初始化命令进入 Zellij：
-
-- `symlinks/.config/alacritty/alacritty.toml`
-- `symlinks/.config/ghostty/config`
-
-它们分别链接到 `~/.config/alacritty/alacritty.toml` 和
-`~/.config/ghostty/config`。等价启动命令为：
+`script/linkfile` 将 `symlinks/.config/ghostty/config` 链接到
+`~/.config/ghostty/config`。Ghostty 启动登录 Fish，再通过以下命令进入 Zellij。
 
 ```bash
 /opt/zerobrew/bin/fish -l --init-command 'zellij attach --create zoumo'
 ```
 
-打开新的终端窗口或标签页时，两个终端都会连接到同一个 `zoumo` session；
+打开新的终端窗口或标签页时，Ghostty 会连接到同一个 `zoumo` session。
 session 不存在时自动创建。退出或 detach Zellij 后会回到外层 Fish。原有
 tmux 与 smug 安装不受影响；`mux` 也会连接或创建同一个 Zellij session。
 
