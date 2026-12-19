@@ -4,13 +4,14 @@ source $(dirname ${BASH_SOURCE})/../../../framework/oo-bootstrap.sh
 namespace python
 Log::AddOutput python NOTE
 
-# Install uv - modern Python package manager
-# brew::install handles idempotency (skips if already installed)
+zerobrew::shellenv
 zerobrew::install uv
-
-# Install auto-uv-env for automatic venv activation
-# brew tap is idempotent (safe to run if already tapped)
-homebrew::tap::install ashwch/tap/auto-uv-env
+mise::setup
+trusted_paths=$(mise settings trusted_config_paths)
+if [[ $trusted_paths != *"\"$HOME\""* ]]; then
+    mise settings add trusted_config_paths "$HOME"
+fi
+mise settings python.uv_venv_auto 'create|source'
 
 # 下载加速
 export UV_PYTHON_INSTALL_MIRROR="https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download"
@@ -26,5 +27,6 @@ EOF
 # uv python install is idempotent (skips if already installed)
 uv --preview-features python-install-default python install --default 3.15.2
 
-Log "Python $(uv python find 3.15.2) installed successfully"
-Log "Virtual environments will auto-activate via auto-uv-env"
+python_path=$(uv python find 3.15.2)
+Log "Python $python_path installed successfully"
+Log "mise will create and activate virtual environments in trusted uv projects"

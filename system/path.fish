@@ -6,6 +6,7 @@ set -gx EDITOR vim
 # add path
 fish_add_path -gpm $DOTFILES/bin
 fish_add_path -gpm $HOME/bin
+fish_add_path -gpm $HOME/.local/bin
 
 # set languange
 set -gx LC_CTYPE en_US.UTF-8
@@ -60,11 +61,6 @@ if command_exists uv
     set -gx UV_PYTHON_INSTALL_MIRROR "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download"
     # Python environment settings
     set -gx PYTHONDONTWRITEBYTECODE x
-
-    # Auto-activate virtual environments via auto-uv-env
-    if test -f (brew --prefix)/share/auto-uv-env/auto-uv-env.fish
-        source (brew --prefix)/share/auto-uv-env/auto-uv-env.fish
-    end
 end
 
 # ====================================================================

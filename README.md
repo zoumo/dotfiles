@@ -231,7 +231,7 @@ macOS 的命令行工具来自 BSD，与 Linux (GNU) 有细微差异。安装 GN
 
 - **安装速度**：比 pip 快 10-100 倍
 - **统一工具链**：替代 pip、pip-tools、pipx、poetry、pyenv、virtualenv
-- **自动虚拟环境**：运行脚本自动创建和管理 venv
+- **自动虚拟环境**：进入含有 `uv.lock` 的可信项目时，mise 通过 uv 创建并激活 `.venv`，离开项目时自动退出。
 - **项目管理**：内置依赖解析和 lock 文件支持
 - **工具安装**：`uv tool install` 替代 pipx
 
