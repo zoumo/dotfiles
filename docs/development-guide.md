@@ -53,7 +53,8 @@ script/bootstrap
     │       │
     │       └─→ pkg/additional/*/install.sh  # 非最小模式时安装附加包
     │
-    └─→ script/linkfile  # 创建配置文件软链接
+    ├─→ script/linkfile  # 创建配置文件软链接
+    └─→ script/sync-app-config  # macOS 完整安装时同步应用配置
 ```
 
 ### 安装入口：`script/bootstrap`
@@ -61,7 +62,7 @@ script/bootstrap
 1. 加载 bash-oo-framework 框架
 2. 设置安装模式（`DOT_MODE=full|mini`）
 3. 依次执行 `script/dot` 和 `script/linkfile`
-4. 将默认 shell 切换为 fish
+4. 设置默认 shell，macOS 完整安装时执行 `script/sync-app-config`，随后启动 fish
 
 ### 包安装逻辑：`script/dot`
 

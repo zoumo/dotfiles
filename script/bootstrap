@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # bootstrap installs things.
+source "$(dirname "${BASH_SOURCE[0]}")/ensure-bash.sh"
 
 echo ""
 echo "                       _oo0oo_"
@@ -37,7 +38,7 @@ namespace bootstrap
 # make the Log method direct everything in the namespace 'myApp' to the log handler called DEBUG
 Log::AddOutput bootstrap NOTE
 
-export DOT_MODE=${1:-full}
+export DOT_MODE=${1:-${DOT_MODE:-full}}
 
 try
 {
@@ -48,8 +49,6 @@ catch
 {
     e="error installing dependencies" throw
 }
-
-Log "The installation is complete !!"
 
 default_shell="fish"
 TEST_CURRENT_SHELL=$(expr "$SHELL" : '.*/\(.*\)')
@@ -66,4 +65,9 @@ if [ "$TEST_CURRENT_SHELL" != "${default_shell}" ]; then
     fi
 fi
 
+if [[ $DOT_MODE != mini ]] && os::macos; then
+    "$BASH" "$DOT_ROOT/script/sync-app-config"
+fi
+
+Log "The installation is complete !!"
 [[ -n ${shell_bin} ]] && ${shell_bin}
