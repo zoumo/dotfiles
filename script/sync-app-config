@@ -9,7 +9,7 @@ os::macos || exit 0
 zerobrew::shellenv
 
 repo=zoumo/dotfiles-app-config
-ssh_url="git@github.com:$repo.git"
+ssh_url="ssh://git@github.com/$repo.git"
 directory="$DOT_PLUGINS/${repo##*/}"
 if [[ ! -e "$directory" ]]; then
     if ! git clone --branch main "$ssh_url" "$directory"; then
@@ -18,12 +18,12 @@ if [[ ! -e "$directory" ]]; then
     fi
 else
     remote=$(git -C "$directory" remote get-url origin)
-    if [[ "$remote" != "https://github.com/$repo.git" && "$remote" != "$ssh_url" ]] ||
+    if [[ "$remote" != "https://github.com/$repo.git" && "$remote" != "git@github.com:$repo.git" && "$remote" != "$ssh_url" ]] ||
         [[ $(git -C "$directory" branch --show-current) != main ]]; then
         Log "Check the origin and main branch in $directory before syncing."
         exit 1
     fi
-    git -C "$directory" -c "url.$ssh_url.insteadOf=https://github.com/$repo.git" pull --ff-only origin main
+    git -C "$directory" -c "url.$ssh_url.insteadOf=$remote" pull --ff-only origin main
 fi
 
 zerobrew::install dotter

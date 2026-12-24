@@ -85,7 +85,7 @@ macOS 完整安装在进入 Fish 前同步 Zed 和 VS Code 配置。首次运行
 
 应用配置以仓库为准。`dotter --force deploy` 会将目标位置的冲突文件或错误链接替换为指向仓库文件的软链接。需要分享本机修改时，在应用配置仓库提交并推送。
 
-如需单独同步，确保本机能通过 SSH 访问 `git@github.com:zoumo/dotfiles-app-config.git`，然后运行 `bash ~/.dotfiles/script/sync-app-config`。
+如需单独同步，先用 `git ls-remote ssh://git@github.com/zoumo/dotfiles-app-config.git HEAD` 验证访问权限，再运行 `bash ~/.dotfiles/script/sync-app-config`。`ssh://` 地址保留仓库路径开头的 `/`，以匹配本机 SSH 的 `Match command` 规则。
 
 # 特性
 
