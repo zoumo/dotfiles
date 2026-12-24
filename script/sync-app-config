@@ -6,7 +6,7 @@ namespace appconfig
 Log::AddOutput appconfig NOTE
 
 os::macos || exit 0
-export PATH="$PATH:/opt/zerobrew/bin:/opt/homebrew/bin:/usr/local/bin"
+zerobrew::shellenv
 
 repo=zoumo/dotfiles-app-config
 directory="$HOME/code/$repo"
@@ -27,9 +27,7 @@ else
     git -C "$directory" -c credential.https://github.com.helper="!gh auth git-credential" pull --ff-only origin main
 fi
 
-if ! Command::Exists dotter; then
-    homebrew::install dotter
-fi
+zerobrew::install dotter
 Log "Deploying app settings from $directory"
 cd "$directory"
-dotter deploy
+"$ZEROBREW_PREFIX/bin/dotter" deploy
