@@ -81,9 +81,11 @@ FORCE_MACOS_DEFAULTS=1 bash ./script/bootstrap
 
 > **注意**: 安装完成后会自动将默认 shell 切换为 fish。
 
-macOS 完整安装在进入 Fish 前同步 Zed 和 VS Code 配置。首次运行通过 gh 克隆私有仓库到 `~/code/zoumo/dotfiles-app-config`，后续运行快进更新 main，再通过 Zerobrew 安装 Dotter 并部署配置。mini 模式跳过此步骤。
+macOS 完整安装在进入 Fish 前同步 Zed 和 VS Code 配置。首次运行通过 SSH 克隆私有仓库到 `~/.dotfiles/plugins/dotfiles-app-config`，后续运行通过 SSH 快进更新 main，再通过 Zerobrew 安装 Dotter 并部署配置。mini 模式跳过此步骤。
 
-如需单独同步，在 gh 登录有仓库权限的账号后运行 `bash ~/.dotfiles/script/sync-app-config`。遇到文件冲突时，先对比并备份本机文件，移走冲突文件后再重试。需要分享本机修改时，在应用配置仓库提交并推送。
+应用配置以仓库为准。`dotter --force deploy` 会将目标位置的冲突文件或错误链接替换为指向仓库文件的软链接。需要分享本机修改时，在应用配置仓库提交并推送。
+
+如需单独同步，确保本机能通过 SSH 访问 `git@github.com:zoumo/dotfiles-app-config.git`，然后运行 `bash ~/.dotfiles/script/sync-app-config`。
 
 # 特性
 
@@ -107,7 +109,7 @@ macOS 完整安装在进入 Fish 前同步 Zed 和 VS Code 配置。首次运行
 - coreutils, findutils, gnu-sed, bash
 
 **开发工具**:
-- make, libxml2, libxslt, libiconv, gnupg, wget, ctags, grc, git-flow, gh, jj, lazygit, d2, git-lfs, mvnvm
+- make, libxml2, libxslt, libiconv, gnupg, wget, ctags, grc, git-flow, jj, lazygit, d2, git-lfs, mvnvm
 
 **实用工具**:
 - mackup, trash, cheat, watch, colordiff, fx, tesseract, dos2unix, atuin, btop

@@ -9,25 +9,24 @@ os::macos || exit 0
 zerobrew::shellenv
 
 repo=zoumo/dotfiles-app-config
-directory="$HOME/code/$repo"
+ssh_url="git@github.com:$repo.git"
+directory="$DOT_PLUGINS/${repo##*/}"
 if [[ ! -e "$directory" ]]; then
-    if ! gh repo view "$repo" --json name >/dev/null 2>&1; then
-        Log "Skipping private app settings. Check gh auth login and repository access, then retry bash ~/.dotfiles/script/sync-app-config"
+    if ! git clone --branch main "$ssh_url" "$directory"; then
+        Log "Skipping private app settings. Check the Git error above, then retry bash ~/.dotfiles/script/sync-app-config"
         exit 0
     fi
-    mkdir -p "$HOME/code/zoumo"
-    gh repo clone "$repo" "$directory"
 else
     remote=$(git -C "$directory" remote get-url origin)
-    if [[ "$remote" != "https://github.com/$repo.git" && "$remote" != "git@github.com:$repo.git" ]] ||
+    if [[ "$remote" != "https://github.com/$repo.git" && "$remote" != "$ssh_url" ]] ||
         [[ $(git -C "$directory" branch --show-current) != main ]]; then
         Log "Check the origin and main branch in $directory before syncing."
         exit 1
     fi
-    git -C "$directory" -c credential.https://github.com.helper="!gh auth git-credential" pull --ff-only origin main
+    git -C "$directory" -c "url.$ssh_url.insteadOf=https://github.com/$repo.git" pull --ff-only origin main
 fi
 
 zerobrew::install dotter
 Log "Deploying app settings from $directory"
 cd "$directory"
-"$ZEROBREW_PREFIX/bin/dotter" deploy
+"$ZEROBREW_PREFIX/bin/dotter" --force deploy

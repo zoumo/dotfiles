@@ -41,8 +41,6 @@ utils=(
     atuin
     # Interactive system monitor (alias: top -> btop)
     btop
-    # GitHub CLI
-    gh
     # Terminal UI for git repositories
     lazygit
     # Jujutsu - a git-compatible version control system
